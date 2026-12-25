@@ -2,6 +2,7 @@ import Home from "./Home";
 import Schedule from "./Schedule";
 import Gallery from "./Gallery";
 import Registration from "./Registration";
+import Videos from "./Videos";
 import { useMyLang } from "./Lang";
 import { useContent } from "./Content";
 import "./menu.css";
@@ -19,6 +20,7 @@ function Menu() {
         {content === "Registration" ? (
           <Registration lang={myCurrentLang} />
         ) : null}
+        {content === "Videos" ? <Videos lang={myCurrentLang} /> : null}
       </section>
     </main>
   );

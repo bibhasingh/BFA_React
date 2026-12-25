@@ -22,11 +22,11 @@ function Header() {
     En: { eyebrow: "BRUSSELS · EST. 2018", title: "Football helps you grow.", text: "Sports and educational support that helps every young player discover their potential.", cta: "Join the academy" },
   }[buttonClick];
   const navLabels = {
-    Fr: { Home: "Accueil", Schedule: "Horaires", Gallery: "Galerie", Registration: "Inscription", menu: "Menu" },
-    Nl: { Home: "Home", Schedule: "Rooster", Gallery: "Galerij", Registration: "Registratie", menu: "Menu" },
-    En: { Home: "Home", Schedule: "Schedule", Gallery: "Gallery", Registration: "Registration", menu: "Menu" },
+    Fr: { Home: "Accueil", Schedule: "Horaires", Gallery: "Galerie", Videos: "Vidéos", Registration: "Inscription", menu: "Menu" },
+    Nl: { Home: "Home", Schedule: "Rooster", Gallery: "Galerij", Videos: "Video’s", Registration: "Registratie", menu: "Menu" },
+    En: { Home: "Home", Schedule: "Schedule", Gallery: "Gallery", Videos: "Videos", Registration: "Registration", menu: "Menu" },
   }[buttonClick];
-  const pages = ["Home", "Schedule", "Gallery", "Registration"];
+  const pages = ["Home", "Schedule", "Gallery", "Videos", "Registration"];
   const choosePage = (page) => {
     updateContent(page);
     setMobileMenuOpen(false);
