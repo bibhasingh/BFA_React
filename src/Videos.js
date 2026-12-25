@@ -10,6 +10,7 @@ const videoCopy = {
 function VideoCard({ number, title, playLabel }) {
   const videoRef = useRef(null);
   const [poster, setPoster] = useState("team.jpeg");
+  const [started, setStarted] = useState(false);
 
   useEffect(() => {
     const video = videoRef.current;
@@ -23,13 +24,13 @@ function VideoCard({ number, title, playLabel }) {
         canvas.getContext("2d").drawImage(video, 0, 0, canvas.width, canvas.height);
         setPoster(canvas.toDataURL("image/jpeg", 0.82));
       } catch (_) {
-        // The existing team image remains as a safe fallback.
+        // Keep the existing team image as a safe fallback.
       }
     };
 
     const prepareFrame = () => {
       if (video.readyState >= 2) {
-        video.currentTime = video.duration && video.duration < 1 ? 0 : Math.min(1, video.duration / 3);
+        video.currentTime = video.duration > 1 ? Math.min(1, video.duration / 3) : 0;
       }
     };
 
@@ -41,13 +42,32 @@ function VideoCard({ number, title, playLabel }) {
     };
   }, []);
 
+  const playVideo = async () => {
+    const video = videoRef.current;
+    if (!video) return;
+    setStarted(true);
+    video.controls = true;
+    video.currentTime = 0;
+    try {
+      await video.play();
+    } catch (_) {
+      // iOS may require the native controls to begin playback.
+    }
+  };
+
   return (
     <article className="video-card">
-      <div className="video-frame">
-        <video ref={videoRef} controls preload="metadata" playsInline poster={poster}>
+      <div className={`video-frame ${started ? "is-started" : ""}`}>
+        {!started && <img className="video-poster" src={poster} alt={`${title} thumbnail`} />}
+        <video ref={videoRef} controls={started} preload="metadata" muted playsInline poster={poster}>
           <source src={`vid${number}.mp4`} type="video/mp4" />
           {playLabel}
         </video>
+        {!started && (
+          <button type="button" className="video-play-button" onClick={playVideo} aria-label={`${playLabel}: ${title}`}>
+            <span aria-hidden="true">▶</span>
+          </button>
+        )}
       </div>
       <div className="video-card-meta">
         <span>0{number}</span>
