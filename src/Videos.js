@@ -1,10 +1,62 @@
 import "./videos.css";
+import { useEffect, useRef, useState } from "react";
 
 const videoCopy = {
   Fr: { kicker: "BFA EN VIDÉO", title: "Nos entraînements en mouvement.", description: "Découvrez les séances, les exercices et l’énergie de l’académie.", play: "Lire la vidéo", videos: ["Séance 1", "Séance 2", "Séance 3", "Séance 4"] },
   Nl: { kicker: "BFA IN BEELD", title: "Onze trainingen in beweging.", description: "Ontdek de trainingen, oefeningen en energie van de academie.", play: "Video afspelen", videos: ["Training 1", "Training 2", "Training 3", "Training 4"] },
   En: { kicker: "BFA IN VIDEO", title: "Our training in motion.", description: "Explore academy sessions, exercises and team energy.", play: "Play video", videos: ["Session 1", "Session 2", "Session 3", "Session 4"] },
 };
+
+function VideoCard({ number, title, playLabel }) {
+  const videoRef = useRef(null);
+  const [poster, setPoster] = useState("team.jpeg");
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return undefined;
+
+    const captureFrame = () => {
+      try {
+        const canvas = document.createElement("canvas");
+        canvas.width = Math.max(1, video.videoWidth);
+        canvas.height = Math.max(1, video.videoHeight);
+        canvas.getContext("2d").drawImage(video, 0, 0, canvas.width, canvas.height);
+        setPoster(canvas.toDataURL("image/jpeg", 0.82));
+      } catch (_) {
+        // The existing team image remains as a safe fallback.
+      }
+    };
+
+    const prepareFrame = () => {
+      if (video.readyState >= 2) {
+        video.currentTime = video.duration && video.duration < 1 ? 0 : Math.min(1, video.duration / 3);
+      }
+    };
+
+    video.addEventListener("loadeddata", prepareFrame);
+    video.addEventListener("seeked", captureFrame);
+    return () => {
+      video.removeEventListener("loadeddata", prepareFrame);
+      video.removeEventListener("seeked", captureFrame);
+    };
+  }, []);
+
+  return (
+    <article className="video-card">
+      <div className="video-frame">
+        <video ref={videoRef} controls preload="metadata" playsInline poster={poster}>
+          <source src={`vid${number}.mp4`} type="video/mp4" />
+          {playLabel}
+        </video>
+      </div>
+      <div className="video-card-meta">
+        <span>0{number}</span>
+        <h3>{title}</h3>
+        <span className="video-arrow" aria-hidden="true">↗</span>
+      </div>
+    </article>
+  );
+}
 
 function Videos({ lang }) {
   const text = videoCopy[lang] || videoCopy.En;
@@ -18,19 +70,12 @@ function Videos({ lang }) {
       </header>
       <div className="video-grid">
         {[1, 2, 3, 4].map((number) => (
-          <article className="video-card" key={number}>
-            <div className="video-frame">
-              <video controls preload="metadata" playsInline poster="team.jpeg">
-                <source src={`vid${number}.mp4`} type="video/mp4" />
-                {text.play}
-              </video>
-            </div>
-            <div className="video-card-meta">
-              <span>0{number}</span>
-              <h3>{text.videos[number - 1]}</h3>
-              <span className="video-arrow" aria-hidden="true">↗</span>
-            </div>
-          </article>
+          <VideoCard
+            key={number}
+            number={number}
+            title={text.videos[number - 1]}
+            playLabel={text.play}
+          />
         ))}
       </div>
     </div>
