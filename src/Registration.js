@@ -1,179 +1,65 @@
 import "./registration.css";
 import emailjs from "emailjs-com";
-
-
 import React, { useState } from "react";
 
-const registration = {
-  Fr: "Inscription",
-  Nl: "Registratie",
-  En: "Registration"
- };
+const labels = {
+  Fr: { title: "Inscription", intro: "Faites le premier pas. Présentez-nous votre jeune joueur.", personal: "Informations du joueur", playerLast: "Nom", playerFirst: "Prénom", dob: "Date de naissance", height: "Taille (cm)", weight: "Poids (kg)", football: "Profil football", position: "Position", positionOptions: ["Sélectionnez une option", "Attaquant", "Milieu de terrain", "Gardien / Gardienne"], foot: "Pied préféré", footOptions: ["Sélectionnez une option", "Gauche", "Droit"], club: "Club actuel", contact: "Coordonnées du parent / tuteur", email: "E-mail", phone: "Téléphone", days: "Jours d’entraînement", dayOptions: ["Sélectionnez une option", "Samedi (18h45 à 20h00, Complexe Mounier)", "Dimanche (16h45 à 18h30, Complexe Sport City)", "Les deux jours"], photo: "Photo du joueur", photoHint: "Choisissez une image (JPG, PNG ou autre format courant).", message: "Message (facultatif)", messageHint: "Partagez toute information utile avec l’équipe.", submit: "Envoyer la demande", sending: "Envoi en cours…", success: "Merci pour votre demande. Nous vous contacterons bientôt.", required: "Les champs marqués d’un astérisque sont obligatoires." },
+  Nl: { title: "Registratie", intro: "Zet de eerste stap. Vertel ons over je jonge speler.", personal: "Gegevens van de speler", playerLast: "Achternaam", playerFirst: "Voornaam", dob: "Geboortedatum", height: "Lengte (cm)", weight: "Gewicht (kg)", football: "Voetbalprofiel", position: "Positie", positionOptions: ["Selecteer een optie", "Aanvaller", "Middenvelder", "Doelman / keepster"], foot: "Voorkeursvoet", footOptions: ["Selecteer een optie", "Links", "Rechts"], club: "Huidige club", contact: "Contactgegevens ouder / voogd", email: "E-mail", phone: "Telefoon", days: "Trainingsdagen", dayOptions: ["Selecteer een optie", "Zaterdag (18.45–20.00 uur, Complexe Mounier)", "Zondag (16.45–18.30 uur, Complexe Sport City)", "Beide dagen"], photo: "Foto van de speler", photoHint: "Kies een afbeelding (JPG, PNG of een gangbaar formaat).", message: "Bericht (optioneel)", messageHint: "Deel nuttige informatie met het team.", submit: "Aanvraag verzenden", sending: "Bezig met verzenden…", success: "Bedankt voor je aanvraag. We nemen snel contact op.", required: "Velden met een sterretje zijn verplicht." },
+  En: { title: "Registration", intro: "Take the first step. Tell us about your young player.", personal: "Player information", playerLast: "Last name", playerFirst: "First name", dob: "Date of birth", height: "Height (cm)", weight: "Weight (kg)", football: "Football profile", position: "Position", positionOptions: ["Select an option", "Striker", "Midfielder", "Goalkeeper"], foot: "Preferred foot", footOptions: ["Select an option", "Left", "Right"], club: "Current club", contact: "Parent / guardian contact", email: "Email", phone: "Phone", days: "Training days", dayOptions: ["Select an option", "Saturday (6:45–8:00 pm, Complexe Mounier)", "Sunday (4:45–6:30 pm, Complexe Sport City)", "Both days"], photo: "Player photo", photoHint: "Choose an image (JPG, PNG or another common format).", message: "Message (optional)", messageHint: "Share any useful information with the team.", submit: "Send registration", sending: "Sending…", success: "Thank you for your request. We will contact you soon.", required: "Fields marked with an asterisk are required." },
+};
 
- const lastName = {
-  Fr: "Nom",
-  Nl: "Achternaam",
-  En: "Last Name"
- };
-
- const firstName = {
-  Fr: "Prénom",
-  Nl: "voornaam",
-  En: "First Name"
- };
- 
- const dob = {
-  Fr: "Date de naissance",
-  Nl: "Geboortedatum",
-  En: "Date Of Birth"
- };
-
- const height = {
-  Fr: "Hauteur (en cm)",
-  Nl: "Hoogte (in cm)",
-  En: "Height (in cm)"
- };
-
- const weight = {
-  Fr: "Poids (en kg)",
-  Nl: "Gewicht (in kg)",
-  En: "Weight (in kg)"
- };
- const currentClub = {
-  Fr: "Club actuel",
-  Nl: "Huidige club",
-  En: "Current Club"
- };
- const position = {
-  Fr: "Position",
-  Nl: "Positie",
-  En: "Position"
- };
-
- const options = {
-  Fr: ["Sélectionnez une option","Gréviste","Milieu de terrain","Gardienne"],
-  Nl: ["Selecteer een optie","Aanvaller","Middenvelder","Doelman"],
-  En: ["Select an option","Striker","Midfielder","Goalkeeper"],
- };
-
- const foot = {
-  Fr: "Pied",
-  Nl: "Voet",
-  En: "Foot"
- };
-
- const footOption = {
-  Fr: ["Sélectionnez une option","gauche","droit"],
-  Nl: ["Selecteer een optie","links","rechts"],
-  En: ["Select an option","Left","Right"],
- };
-
- const training ={
-  Fr: "Jours d'entraînement",
-  Nl: "Trainingsdagen",
-  En: "Training days"
- }
-
- const trainingChoice ={
-  Fr: ["Sélectionnez une option","Samedi(18h45 à 20h15, Don Bosco)","Dimanche(16h45 à 18h30, Sportcity)","Les deux jours"],
-  Nl: ["Selecteer een optie","Zaterdag(18h45 à 20h15, Don Bosco)","Zondag(16h45 à 18h30, Sportcity)","Beide dagen"],
-  En: ["Select an option","Saturday(18h45 à 20h15, Don Bosco)","Sunday(16h45 à 18h30, Sportcity)", "Both Days"]
- }
-
- const photo = {
-  Fr: "Télécharger une photo",
-  Nl: "Foto uploaden",
-  En: "Upload Photo",
- };
-
- const submit = {
-  Fr: ["Envoyer"],
-  Nl: ["Verzenden"],
-  En: ["Submit"],
- };
-
- function optimizeBase64(base64String, maxWidth = 50, maxHeight = 60, quality = 0.2) {
+function optimizeBase64(base64String, maxWidth = 50, maxHeight = 60) {
   return new Promise((resolve) => {
-      const img = new Image();
-      img.src = base64String;
-
-      img.onload = () => { // Ensures image is fully loaded
-          const canvas = document.createElement("canvas");
-          const ctx = canvas.getContext("2d");
-
-          let width = img.width;
-          let height = img.height;
-
-          if (width > maxWidth) {
-              height *= maxWidth / width;
-              width = maxWidth;
-          }
-          if (height > maxHeight) {
-              width *= maxHeight / height;
-              height = maxHeight;
-          }
-
-          canvas.width = width;
-          canvas.height = height;
-          ctx.drawImage(img, 0, 0, width, height);
-
-          // Convert to WebP for better compression
-          const optimizedBase64 = canvas.toDataURL("image/png", quality);
-          resolve(optimizedBase64);
-      };
+    const img = new Image();
+    img.src = base64String;
+    img.onload = () => {
+      const canvas = document.createElement("canvas");
+      const ctx = canvas.getContext("2d");
+      let width = img.width;
+      let height = img.height;
+      if (width > maxWidth) { height *= maxWidth / width; width = maxWidth; }
+      if (height > maxHeight) { width *= maxHeight / height; height = maxHeight; }
+      canvas.width = width;
+      canvas.height = height;
+      ctx.drawImage(img, 0, 0, width, height);
+      resolve(canvas.toDataURL("image/png"));
+    };
   });
 }
 
-
 function Registration({ lang }) {
-
-  const [currentComponent, setCurrentComponent] = useState(1);
-  const [formData, setFormData] = useState({
-    lastName: "",
-    firstName: "",
-    dob: "",
-    height: "",
-    weight: "",
-    position: "",
-    foot: "",
-    currentClub: "",
-    email: "",
-    phone: "",
-    trainingChoice: "",
-    message: ""
-  });
+  const text = labels[lang] || labels.En;
+  const [formData, setFormData] = useState({ lastName: "", firstName: "", dob: "", height: "", weight: "", position: "", foot: "", currentClub: "", email: "", phone: "", trainingChoice: "", message: "" });
   const [errors, setErrors] = useState({});
   const [photoFile, setPhotoFile] = useState(null);
+  const [status, setStatus] = useState("idle");
 
   const validate = () => {
-    const newErrors = {};
-    if (!formData.lastName.trim()) newErrors.lastName = true;
-    if (!formData.firstName.trim()) newErrors.firstName = true;
-    if (!formData.dob) newErrors.dob = true;
-    if (!formData.height || isNaN(formData.height)) newErrors.height = true;
-    if (!formData.weight || isNaN(formData.weight)) newErrors.weight = true;
-    if (!formData.position) newErrors.position = true;
-    if (!formData.foot) newErrors.foot = true;
-    if (!formData.currentClub.trim()) newErrors.currentClub = true;
-    if (!formData.email || !/^[\w-.]+@([\w-]+\.)+[\w-]{2,4}$/.test(formData.email)) newErrors.email = true;
-    if (!formData.phone || !/^[\d+\-\s()]{6,}$/.test(formData.phone)) newErrors.phone = true;
-    if (!formData.trainingChoice) newErrors.trainingChoice = true;
-    if (!photoFile) newErrors.photo = true;
-    return newErrors;
+    const nextErrors = {};
+    if (!formData.lastName.trim()) nextErrors.lastName = true;
+    if (!formData.firstName.trim()) nextErrors.firstName = true;
+    if (!formData.dob) nextErrors.dob = true;
+    if (!formData.height || isNaN(formData.height)) nextErrors.height = true;
+    if (!formData.weight || isNaN(formData.weight)) nextErrors.weight = true;
+    if (!formData.position) nextErrors.position = true;
+    if (!formData.foot) nextErrors.foot = true;
+    if (!formData.currentClub.trim()) nextErrors.currentClub = true;
+    if (!formData.email || !/^[\w-.]+@([\w-]+\.)+[\w-]{2,4}$/.test(formData.email)) nextErrors.email = true;
+    if (!formData.phone || !/^[\d+\-\s()]{6,}$/.test(formData.phone)) nextErrors.phone = true;
+    if (!formData.trainingChoice) nextErrors.trainingChoice = true;
+    if (!photoFile) nextErrors.photo = true;
+    return nextErrors;
   };
 
   const handleChange = (event) => {
     const { name, value } = event.target;
-    setFormData((prevData) => ({
-      ...prevData,
-      [name]: value
-    }));
-    setErrors((prev) => ({ ...prev, [name]: false }));
+    setFormData((previous) => ({ ...previous, [name]: value }));
+    setErrors((previous) => ({ ...previous, [name]: false }));
   };
 
   const handlePhotoChange = (event) => {
-    setPhotoFile(event.target.files[0]);
-    setErrors((prev) => ({ ...prev, photo: false }));
+    setPhotoFile(event.target.files[0] || null);
+    setErrors((previous) => ({ ...previous, photo: false }));
   };
 
   const handleSubmit = (event) => {
@@ -185,14 +71,13 @@ function Registration({ lang }) {
       return;
     }
 
+    setStatus("sending");
     const reader = new FileReader();
     reader.readAsDataURL(photoFile);
-
-    reader.onload = async function (event) {
-      const imageBase64Reduce = await optimizeBase64(event.target.result);
-
-      emailjs
-        .send(
+    reader.onload = async (loadEvent) => {
+      try {
+        const imageBase64Reduce = await optimizeBase64(loadEvent.target.result);
+        await emailjs.send(
           "service_822j3sh",
           "template_q51lhge",
           {
@@ -208,211 +93,62 @@ function Registration({ lang }) {
             phone: formData.phone,
             trainingChoice: formData.trainingChoice,
             message: formData.message,
-            image_base64: imageBase64Reduce
+            image_base64: imageBase64Reduce,
           },
           "i6ieZgSizH-DsUDx9"
-        )
-        .then(
-          (response) => {
-            console.log("Email sent successfully!", response.status, response.text);
-            alert("Thank you for your request.Will contact you soon.");
-          },
-          (error) => {
-            console.error("Failed to send email.", error);
-            alert("Oops! Something went wrong. Please try again.");
-          }
         );
-      setCurrentComponent(0);
+        setStatus("complete");
+        alert(text.success);
+      } catch (error) {
+        console.error("Failed to send registration request.", error);
+        setStatus("idle");
+        alert("Oops! Something went wrong. Please try again.");
+      }
+    };
+    reader.onerror = () => {
+      setStatus("idle");
+      alert("Oops! Something went wrong. Please try again.");
     };
   };
 
-  function registrationComponent() {
-    return (
-      <div className="regForm">
-        <h1 className="formHead">{registration[lang]}</h1>
-        <form onSubmit={handleSubmit} className="formFields" noValidate>
-          <label className="field">
-            <p className="required">{lastName[lang]}:</p>
-            <input
-              type="text"
-              name="lastName"
-              value={formData.lastName}
-              onChange={handleChange}
-              required
-              className={errors.lastName ? "input-error" : ""}
-            />
-          </label>
-          <br />
-          <label className="field">
-            <p className="required">{firstName[lang]}:</p>
-            <input
-              type="text"
-              name="firstName"
-              value={formData.firstName}
-              onChange={handleChange}
-              required
-              className={errors.firstName ? "input-error" : ""}
-            />
-          </label>
-          <br />
-          <label className="field">
-            <p className="required">{dob[lang]}:</p>
-            <input
-              type="date"
-              name="dob"
-              value={formData.dob}
-              onChange={handleChange}
-              required
-              className={errors.dob ? "input-error" : ""}
-            />
-          </label>
-          <br />
-          <label className="field">
-            <p className="required">{height[lang]}:</p>
-            <input
-              type="text"
-              name="height"
-              value={formData.height}
-              onChange={handleChange}
-              required
-              className={errors.height ? "input-error" : ""}
-            />
-          </label>
-          <br />
-          <label className="field">
-            <p className="required">{weight[lang]}:</p>
-            <input
-              type="text"
-              name="weight"
-              value={formData.weight}
-              onChange={handleChange}
-              required
-              className={errors.weight ? "input-error" : ""}
-            />
-          </label>
-          <br />
-          <label className="field">
-            <p className="required">{position[lang]}:</p>
-            <select
-              name="position"
-              value={formData.position}
-              onChange={handleChange}
-              required
-              className={errors.position ? "input-error" : ""}
-            >
-              <option value="">{options[lang][0]}</option>
-              <option value="Gréviste">{options[lang][1]}</option>
-              <option value="Milieu de terrain">{options[lang][2]}</option>
-              <option value="Gardienne">{options[lang][3]}</option>
-            </select>
-          </label>
-          <br />
-          <label className="field">
-            <p className="required">{foot[lang]}:</p>
-            <select
-              name="foot"
-              value={formData.foot}
-              onChange={handleChange}
-              required
-              className={errors.foot ? "input-error" : ""}
-            >
-              <option value="">{footOption[lang][0]}</option>
-              <option value="Gauche">{footOption[lang][1]}</option>
-              <option value="droit">{footOption[lang][2]}</option>
-            </select>
-          </label>
-          <br />
-          <label className="field">
-            <p className="required">{currentClub[lang]}:</p>
-            <input
-              type="text"
-              name="currentClub"
-              value={formData.currentClub}
-              onChange={handleChange}
-              required
-              className={errors.currentClub ? "input-error" : ""}
-            />
-          </label>
-          <br />
-          <label className="field">
-            <p className="required">E-mail:</p>
-            <input
-              type="email"
-              name="email"
-              value={formData.email}
-              onChange={handleChange}
-              required
-              className={errors.email ? "input-error" : ""}
-            />
-          </label>
-          <br />
-          <label className="field">
-            <p className="required">Phone:</p>
-            <input
-              type="tel"
-              name="phone"
-              value={formData.phone}
-              onChange={handleChange}
-              required
-              className={errors.phone ? "input-error" : ""}
-            />
-          </label>
-          <br />
-          <label className="field">
-            <p className="required">{training[lang]}:</p>
-            <select
-              name="trainingChoice"
-              value={formData.trainingChoice}
-              onChange={handleChange}
-              required
-              className={`dropdown${errors.trainingChoice ? " input-error" : ""}`}
-            >
-              <option value="">{trainingChoice[lang][0]}</option>
-              <option value="Samedi">{trainingChoice[lang][1]}</option>
-              <option value="Dimanche">{trainingChoice[lang][2]}</option>
-              <option value="Samedi and Dimanche">{trainingChoice[lang][3]}</option>
-            </select>
-          </label>
-          <br />
-          <label className="field">
-            <p className="required">{photo[lang]}:</p>
-            <input
-              type="file"
-              name="file"
-              id="imageUpload"
-              accept="image/*"
-              onChange={handlePhotoChange}
-              required
-              className={errors.photo ? "input-error" : ""}
-            />
-            <span style={{color: "red"}}>*</span>
-          </label>
-          <br />
-          <label className="field">
-            <p>Message:</p>
-            <textarea
-              name="message"
-              value={formData.message}
-              onChange={handleChange}
-            />
-          </label>
-          <br />
-          <button type="submit" className="submit">{submit[lang]}</button>
-        </form>
-      </div>
-    );
-  }
+  const inputClass = (name) => errors[name] ? "input-error" : "";
+  const field = (name, label, input, required = true) => (
+    <label className="field" key={name} htmlFor={`registration-${name}`}>
+      <span className={required ? "required" : ""}>{label}</span>
+      {React.cloneElement(input, { id: `registration-${name}`, name, className: inputClass(name), ...(required ? { required: true } : {}) })}
+    </label>
+  );
 
-  function registrationComplete(){
-    return <h2 className="completeRegistration">Thank you for your request.Will contact you soon.</h2>
-  }
+  if (status === "complete") return <section className="registration-success"><span className="success-check" aria-hidden="true">✓</span><p className="section-kicker">BFA · BRUSSELS</p><h2>{text.success}</h2></section>;
+
   return (
-    <div>
-    { currentComponent === 1? registrationComponent() : registrationComplete()
-    }
+    <div className="registration-page">
+      <header className="page-heading"><p className="section-kicker"><span />BELGIUM FOOTBALL ACADEMY</p><h2>{text.title}</h2><p>{text.intro}</p></header>
+      <form onSubmit={handleSubmit} className="formFields" noValidate>
+        <section className="form-section"><div className="form-section-heading"><span>01</span><h3>{text.personal}</h3></div><div className="form-grid">
+          {field("lastName", text.playerLast, <input type="text" value={formData.lastName} onChange={handleChange} />)}
+          {field("firstName", text.playerFirst, <input type="text" value={formData.firstName} onChange={handleChange} />)}
+          {field("dob", text.dob, <input type="date" value={formData.dob} onChange={handleChange} />)}
+          {field("height", text.height, <input type="number" min="1" value={formData.height} onChange={handleChange} />)}
+          {field("weight", text.weight, <input type="number" min="1" value={formData.weight} onChange={handleChange} />)}
+        </div></section>
+        <section className="form-section"><div className="form-section-heading"><span>02</span><h3>{text.football}</h3></div><div className="form-grid">
+          {field("position", text.position, <select value={formData.position} onChange={handleChange}>{text.positionOptions.map((option, index) => <option key={option} value={index === 0 ? "" : ["", "Gréviste", "Milieu de terrain", "Gardienne"][index]}>{option}</option>)}</select>)}
+          {field("foot", text.foot, <select value={formData.foot} onChange={handleChange}>{text.footOptions.map((option, index) => <option key={option} value={index === 0 ? "" : ["", "Gauche", "droit"][index]}>{option}</option>)}</select>)}
+          {field("currentClub", text.club, <input type="text" value={formData.currentClub} onChange={handleChange} />)}
+          {field("trainingChoice", text.days, <select value={formData.trainingChoice} onChange={handleChange}>{text.dayOptions.map((option, index) => <option key={option} value={index === 0 ? "" : ["", "Samedi", "Dimanche", "Samedi and Dimanche"][index]}>{option}</option>)}</select>)}
+        </div></section>
+        <section className="form-section"><div className="form-section-heading"><span>03</span><h3>{text.contact}</h3></div><div className="form-grid">
+          {field("email", text.email, <input type="email" value={formData.email} onChange={handleChange} />)}
+          {field("phone", text.phone, <input type="tel" value={formData.phone} onChange={handleChange} />)}
+          {field("photo", text.photo, <input type="file" accept="image/*" onChange={handlePhotoChange} />)}
+          <p className="upload-hint">{text.photoHint}</p>
+          <label className="field field-wide" htmlFor="registration-message"><span>{text.message}</span><textarea id="registration-message" name="message" value={formData.message} onChange={handleChange} rows="4" placeholder={text.messageHint} /></label>
+        </div></section>
+        <div className="form-submit-row"><p>{text.required}</p><button type="submit" className="submit" disabled={status === "sending"}>{status === "sending" ? text.sending : text.submit}<span aria-hidden="true">↗</span></button></div>
+      </form>
     </div>
   );
 }
 
 export default Registration;
-

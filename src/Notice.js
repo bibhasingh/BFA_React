@@ -8,14 +8,13 @@ function Notice() {
     const { updateContent } = useContent();
     const { myCurrentLang } = useMyLang();
 
-    const registration={
-        Fr: "Inscrivez-vous pour la session 2026-2027",
-        Nl: "Registreer voor sessie 2026-2027",
-        En: "Register for session 2026-2027",
-    }
+    const registration = {
+        Fr: { label: "Inscriptions ouvertes", cta: "Session 2026–2027 · Découvrir" },
+        Nl: { label: "Inschrijvingen geopend", cta: "Seizoen 2026–2027 · Ontdek" },
+        En: { label: "Registration is open", cta: "2026–2027 season · Find out more" },
+    }[myCurrentLang];
 
     function handleNoticeClick() {
-        console.log('abc');
         updateContent("Registration");
     }
 
@@ -26,7 +25,8 @@ function Notice() {
                 className="notice-link"
                 onClick={handleNoticeClick}
             >
-                🚀 {registration[myCurrentLang]}!
+                <span className="notice-status"><i />{registration.label}</span>
+                <span className="notice-cta">{registration.cta}<b aria-hidden="true">↗</b></span>
             </button>
         </div>
     );

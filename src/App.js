@@ -7,16 +7,15 @@ import "./style.css";
 
 function App() {
   return (
-    <>
-      <MyProvider>
+    <MyProvider>
+      <ContentProvider>
+        <div className="site-shell">
         <Header />
-        <div className="spacer"></div>
-        <ContentProvider>
-          <Menu />
-        </ContentProvider>
+        <Menu />
         <Footer />
-      </MyProvider>
-    </>
+        </div>
+      </ContentProvider>
+    </MyProvider>
   );
 }
 

@@ -1,11 +1,19 @@
-.schedule{
-    margin: 30px 20px;
-}
-.timing{
-    margin: 20px 20px;
-    font-size: x-large;
-}
-.instructions{
-    margin: 10px 20px;
-    font-size: large;
-}
+.schedule-page { padding-bottom: 15px; }
+.schedule-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 420px)); justify-content: center; gap: 14px; }
+.schedule-card { position: relative; min-height: 235px; padding: 27px 24px; overflow: hidden; border: 1px solid var(--line); border-radius: 14px; background: white; }
+.schedule-featured { border-color: #e8d98d; background: #fffdf5; }
+.schedule-day { color: #77736a; font-size: .69rem; font-weight: 800; letter-spacing: .16em; }
+.schedule-card h3 { margin: 37px 0 15px; font: 800 clamp(1.35rem, 2.3vw, 1.8rem)/1.15 'Manrope', sans-serif; letter-spacing: -.05em; }
+.schedule-place { display: flex; align-items: center; gap: 7px; margin: 0; color: var(--muted); font-size: .88rem; }
+.schedule-place span { color: var(--red); font-size: 1.15rem; }
+.schedule-map-link { display: inline-flex; align-items: center; gap: 8px; margin-top: 11px; color: #8b1d20; font-size: .82rem; font-weight: 700; text-decoration: underline; text-decoration-color: rgba(139,29,32,.35); text-underline-offset: 3px; }
+.schedule-map-link:hover { color: var(--red); text-decoration-color: currentColor; }
+.schedule-map-link span { font-size: 1rem; }
+.schedule-card-line { position: absolute; right: 0; bottom: 0; left: 0; height: 4px; background: linear-gradient(90deg, var(--ink) 0 33.3%, var(--yellow) 33.3% 66.6%, var(--red) 66.6%); }
+.schedule-notes { display: grid; grid-template-columns: .8fr 1.2fr; gap: 30px; margin-top: 17px; padding: 32px; border-radius: 14px; background: #191919; color: white; }
+.schedule-notes h3 { margin: 9px 0 0; font: 800 1.8rem 'Manrope', sans-serif; letter-spacing: -.05em; }
+.schedule-notes .section-kicker { color: rgba(255,255,255,.56); }
+.schedule-notes ul { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.schedule-notes li { position: relative; padding-left: 22px; color: rgba(255,255,255,.78); font-size: .91rem; line-height: 1.55; }
+.schedule-notes li::before { position: absolute; top: .55em; left: 0; width: 8px; height: 8px; border-radius: 50%; background: var(--yellow); content: ''; }
+@media (max-width: 760px) { .schedule-cards { grid-template-columns: 1fr; justify-content: stretch; } .schedule-card { min-height: 180px; padding: 22px; } .schedule-card h3 { margin: 24px 0 12px; } .schedule-notes { grid-template-columns: 1fr; gap: 22px; padding: 25px 21px; } }

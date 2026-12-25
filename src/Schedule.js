@@ -1,56 +1,29 @@
 import "./schedule.css";
 
+const scheduleInfo = {
+  Fr: { kicker: "ENTRAÎNEMENTS", title: "Le bon rythme pour progresser.", intro: "Retrouvez l’équipe chaque semaine à Bruxelles.", day: ["SAMEDI", "DIMANCHE", "INDIVIDUEL"], time: ["18h45 – 20h00", "16h45 – 18h30", "Sur rendez-vous"], place: ["Complexe Mounier · 1150", "Complexe Sport City · 1150", "Le mercredi"], notesTitle: "À prévoir", notes: ["Chaussures pour terrain synthétique extérieur et chaussures d’intérieur", "Pour les jeunes de 8 à 16 ans", "Entraînements encadrés par des formateurs qualifiés par la Fédération belge de football", "Langues : français, néerlandais et anglais"] },
+  Nl: { kicker: "TRAININGEN", title: "Het juiste ritme om vooruit te gaan.", intro: "Train elke week samen in Brussel.", day: ["ZATERDAG", "ZONDAG", "INDIVIDUEEL"], time: ["18.45 – 20.00 uur", "16.45 – 18.30 uur", "Op afspraak"], place: ["Complexe Mounier · 1150", "Complexe Sport City · 1150", "Op woensdag"], notesTitle: "Wat meenemen", notes: ["Voetbalschoenen voor kunstgras buiten en indoorschoenen", "Voor jongeren van 8 tot 16 jaar", "Training door gekwalificeerde trainers van de Belgische Voetbalbond", "Talen: Frans, Nederlands en Engels"] },
+  En: { kicker: "TRAINING", title: "The right rhythm to make progress.", intro: "Train with the team every week in Brussels.", day: ["SATURDAY", "SUNDAY", "INDIVIDUAL"], time: ["6:45–8:00 pm", "4:45–6:30 pm", "By appointment"], place: ["Complexe Mounier · 1150", "Complexe Sport City · 1150", "Wednesdays"], notesTitle: "What to bring", notes: ["Outdoor artificial-pitch boots and indoor shoes", "For young players aged 8 to 16", "Sessions led by coaches qualified by the Belgian Football Federation", "Languages: French, Dutch and English"] },
+};
+
 function Schedule({ lang }) {
-  const head = {
-   Fr: "HORAIRES",
-   Nl: "ROOSTER",
-   En: "SCHEDULE"
-  };
-  const head2 = {
-    Fr: ["Les samedis de 18h45 à 20h00 (Complexe Mounier 1150)",
-      "Les dimanches de 16h45 à 18h30 (Complexe Sport City 1150)",
-      "Les entraînements individuels sont possibles uniquement sur rendez vous les mercredis"
-  ],
-    Nl: ["Zaterdag van 18.45 uur tot 20.00 uur (Complexe Mounier 1150)",
-      "Zondag van 16.45 uur tot 18.30 uur (Complexe Sport City 1150)",
-      "Individuele training is alleen mogelijk op afspraak op woensdag"
-    ],
-    En: ["Saturdays from 6:45 p.m. to 8:00 p.m. (Complexe Mounier 1150)",
-      "Sundays from 4:45 p.m. to 6:30 p.m. (Complexe Sport City 1150)",
-      "Individual training is only possible by appointment on Wednesdays"
-    ]
-   };
-   const p1 = {
-    Fr: ["Tachez systématiquement à ramener vos chaussures de football pour terrain synthétique (extérieur) ainsi que vos chaussures pour la salle (intérieur)",
-      "Catégorie d’âge : de 8 à 16 ans",
-    "* Entraînements de qualités par des formateurs diplômés par La Fédération Belge de Football",
-  "* Langues : Français / Néerlandais / Anglais"
-
-],
-    Nl: ["Neem altijd je voetbalschoenen mee voor het kunstgrasveld (buiten) en ook je zaalschoenen",
-      "Leeftijdscategorie: 8 tot 16 jaar",
-      "* Kwaliteitsvolle trainingen door instructeurs die gecertificeerd zijn door de Belgische Voetbalbond",
-      "* Talen: Frans / Nederlands / Engels"
-    ],
-    En: ["Always bring your soccer shoes for the artificial pitch (outdoors) as well as your indoor shoes",
-      "Age category: 8 to 16 years old",
-      "* Quality training sessions by instructors certified by the Belgian Football Federation",
-      "* Languages: French / Dutch / English"
-    ]
-   }
-
-
-
-
-
-
-  return (<div>
-<h2 className="schedule"><u>{head[lang]}</u></h2>
-<h3 className="timing">{head2[lang][0]}</h3>
-<h3 className="timing">{head2[lang][1]}</h3>
-<h3 className="timing">{head2[lang][2]}</h3>
-<h3 className="timing">{head2[lang][3]}</h3>
-<p className="instructions"><br />{p1[lang][0]}<br /><br />{p1[lang][1]}<br /><br />{p1[lang][2]}<br />{p1[lang][3]}</p>
-  </div>);
+  const text = scheduleInfo[lang] || scheduleInfo.En;
+  return (
+    <div className="schedule-page">
+      <header className="page-heading"><p className="section-kicker"><span />{text.kicker}</p><h2>{text.title}</h2><p>{text.intro}</p></header>
+      <div className="schedule-cards">
+        {text.day.slice(1).map((day, visibleIndex) => {
+          const index = visibleIndex + 1;
+          return <article className="schedule-card" key={day}>
+          <span className="schedule-day">{day}</span><h3>{text.time[index]}</h3><p className="schedule-place"><span aria-hidden="true">⌖</span>{text.place[index]}</p>
+          {index === 1 && <a className="schedule-map-link" href="https://www.google.com/maps/place//data=!4m2!3m1!1s0x47c3db9d7a5e8761:0xf0cf230484aabe26?sa=X&ved=1t:8290&ictx=111" target="_blank" rel="noreferrer">Av. Salomé 2, 1150 Woluwe-Saint-Pierre<span aria-hidden="true">↗</span></a>}
+          <span className="schedule-card-line" />
+        </article>;
+        })}
+      </div>
+      <section className="schedule-notes"><div><p className="section-kicker">BFA · BRUSSELS</p><h3>{text.notesTitle}</h3></div><ul>{text.notes.map((note) => <li key={note}>{note}</li>)}</ul></section>
+    </div>
+  );
 }
+
 export default Schedule;

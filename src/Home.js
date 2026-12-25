@@ -1,171 +1,66 @@
 import "./home.css";
 import Notice from "./Notice";
 
+const content = {
+  Fr: {
+    kicker: "NOTRE APPROCHE", title: "Former des joueurs. Faire grandir des personnes.",
+    intro: "Créée en janvier 2018 à Bruxelles, la Belgium Football Academy associe apprentissage du football, éducation et développement personnel pour les jeunes de 8 à 16 ans.",
+    pillarsTitle: "Un parcours complet, sur et en dehors du terrain", pillars: [
+      ["01", "Éducation", "L’académie encourage la réussite scolaire et accompagne les jeunes dans leur parcours éducatif."],
+      ["02", "Initiation & préformation", "Des bases physiques et techniques solides pour progresser avec confiance."],
+      ["03", "Formation football", "Des séances structurées autour de la technique, de la tactique et de la condition physique."],
+    ],
+    coachLabel: "ENCADREMENT", coachTitle: "Un encadrement pensé pour progresser", coach: "Les entraînements spécifiques sont planifiés et organisés par Marso Younesse, entraîneur qualifié par la Fédération belge de football. Les ateliers couvrent la technique de course, le renforcement musculaire, le travail technique et la tactique.",
+    futureLabel: "NOTRE AMBITION", futureTitle: "Donner à chacun les moyens d’aller plus loin", future: "La BFA souhaite développer un centre de formation bien structuré, soutenir le potentiel de chaque jeune et proposer un suivi sportif adapté, avec le football comme point de départ d’une éducation plus large.",
+  },
+  Nl: {
+    kicker: "ONZE AANPAK", title: "Spelers opleiden. Mensen laten groeien.",
+    intro: "De Belgium Football Academy werd in januari 2018 in Brussel opgericht en combineert voetbal, onderwijs en persoonlijke ontwikkeling voor jongeren van 8 tot 16 jaar.",
+    pillarsTitle: "Een volledig traject, op en naast het veld", pillars: [
+      ["01", "Onderwijs", "De academie stimuleert schoolsucces en begeleidt jongeren tijdens hun opleiding."],
+      ["02", "Sportinitiatie & vooropleiding", "Een sterke fysieke en technische basis om met vertrouwen vooruitgang te boeken."],
+      ["03", "Voetbalopleiding", "Gestructureerde trainingen rond techniek, tactiek en fysieke conditie."],
+    ],
+    coachLabel: "BEGELEIDING", coachTitle: "Begeleiding gericht op vooruitgang", coach: "De specifieke trainingen worden gepland en georganiseerd door Marso Younesse, een trainer met een kwalificatie van de Belgische Voetbalbond. De workshops omvatten looptechniek, spierversterking, technische oefeningen en tactiek.",
+    futureLabel: "ONZE AMBITIE", futureTitle: "Iedereen de kans geven om verder te groeien", future: "BFA wil een goed gestructureerd opleidingscentrum ontwikkelen, het potentieel van elke jongere ondersteunen en aangepaste sportbegeleiding bieden, met voetbal als startpunt voor een bredere vorming.",
+  },
+  En: {
+    kicker: "OUR APPROACH", title: "Developing players. Helping people grow.",
+    intro: "Founded in Brussels in January 2018, Belgium Football Academy brings together football, education and personal development for young people aged 8–16.",
+    pillarsTitle: "A complete journey, on and off the pitch", pillars: [
+      ["01", "Education", "The academy encourages school achievement and supports young people in their education."],
+      ["02", "Introduction & pre-training", "A strong physical and technical foundation to build confidence and progress."],
+      ["03", "Football training", "Structured sessions focused on technique, tactics and physical conditioning."],
+    ],
+    coachLabel: "COACHING", coachTitle: "Coaching designed to help players improve", coach: "Specific sessions are planned and led by Marso Younesse, a coach qualified by the Belgian Football Federation. Workshops include running technique, strength and conditioning, technical drills and tactics.",
+    futureLabel: "OUR AMBITION", futureTitle: "Helping every player reach their potential", future: "BFA aims to develop a well-structured training centre, support each young player’s potential and provide appropriate sporting guidance, using football as a foundation for broader development.",
+  },
+};
+
 function Home({ lang }) {
-  const head = {
-    Fr: "Bienvenue Sur Le Site De La Belgium Football Academy!",
-    Nl: "Welkom Op De Website Van De Belgische Voetbalacademie!",
-    En: "Welcome To The Belgium Football Academy Website!",
-  };
-
-  const p1 = {
-    Fr: "L'académie B.F.A. est un projet principalement sportif, elle a été créée en janvier 2018.",
-    Nl: "De B.F.A. Academie is een voornamelijk sportproject en werd opgericht in januari 2018.",
-    En: "The BFA academy is a mainly sports project, it was created in January 2018.",
-  };
-  const p2 = {
-    Fr: "Ce projet est fixé sur plusieurs objectifs qui seront axés sur:",
-    Nl: "Dit project heeft verschillende doelstellingen die zich richten op:",
-    En: "This project is set on several objectives which will focus on:",
-  };
-
-  const head2 = {
-    Fr: "L'EDUCATION",
-    Nl: "HET ONDERWIJS",
-    En: "EDUCATION",
-  };
-  const p3 = {
-    Fr: "Une bonne éducation constitue la base de la formation tant au niveau scolaire que sportif. La B.F.A. se propose d’appuyer et de questionner les enfants scolarisés dans le cadre de leurs études.",
-    Nl: "Een goede opleiding is de basis voor elke training, zowel op academisch als op sportief vlak. De B.F.A. heeft als doel schoolkinderen te ondersteunen en te bevragen in het kader van hun studie.",
-    En: "A good education is the basis of training both at the academic and sports level. The B.F.A. aims to support and question school children as part of their studies.",
-  };
-  const head3 = {
-    Fr: "L'INITIATION SPORTIVE",
-    Nl: "SPORTIEVE INLEIDING",
-    En: "PRE-TRAINING",
-  };
-  const p4 = {
-    Fr: "Elle permettra d'acquérir les moyens physiques et techniques adéquats pour prétendre à une bonne formation.",
-    Nl: "Het stelt u in staat de juiste fysieke en technische middelen te verwerven om in aanmerking te komen voor een goede opleiding.",
-    En: "It will enable you to acquire the appropriate physical and technical means to qualify for good training.",
-  };
-  const p5 = {
-    Fr: "Une équipe de professionnels qualifiés et expérimentés a été mise en place pour assurer une formation de qualité à nos jeunes participants.",
-    Nl: "Er is een team van gekwalificeerde en ervaren professionals samengesteld om onze jonge deelnemers een kwalitatieve opleiding te bieden.",
-    En: "A team of qualified and experienced professionals has been set up to provide quality training for our young participants.",
-  };
-  const p6 = {
-    Fr: "Actuellement, c'est notre entraîneur expérimenté Marso Younesse (qualifié par l'Union Belge de Football) qui planifie et organise entièrement les entraînements spécifiques.",
-    Nl: "Momenteel staat onze ervaren trainer Marso Younesse (gekwalificeerd door de Belgische Voetbalbond) in voor de volledige planning en organisatie van de specifieke trainingen.",
-    En: "Currently, our experienced coach Marso Younesse (qualified by the Belgian Football Union) plans and organizes the specific training entirely.",
-  };
-  const p7 = {
-    Fr: "Les différents ateliers :",
-    Nl: "De verschillende ateliers :",
-    En: "The different workshops :"
-  };
-  const ul1= {
-    Fr: ["Technique de course,","Atelier,","Renforcement musculaire,","Spécifique technique,","Tactique,"],
-    Nl: ["Cursus techniek,","Werkplaats,","Spierversterking,","Specifieke techniek,","Tactisch,"],
-    En: [" Running technique,","Workshop,"," Muscle strengthening,","Technical specific,","Tactics,"]
-
-  };
-  const p8 = {
-    Fr: ["L'Académie BFA a pour objectif de monter d'un niveau , elle souhaite devenir un centre de formation bien structuré en s'appuyant sur des ressources disponibles OU acquises.",
-
-     "Le football servira de base à la formation et à l'éducation. Les autres sports ne seront pas négligés (exemples : athlétisme, fitness, etc.)"],
-    Nl: ["De BFA Academy wil een niveau hogerop komen , ze wil een goed gestructureerd opleidingscentrum worden, gebaseerd op beschikbare OF verworven middelen.",
-    "Voetbal zal dienen als basis voor training en opleiding. Andere sporten zullen niet worden verwaarloosd (voorbeelden: Atletiek, fitness, etc.)"],
-    En: ["The BFA Academy aims to move up a level , she wants to become a well-structured training center based on available OR acquired resources.",
-    "Football will serve as a basis for training and education. Other sports will not be neglected (examples: Athletics, fitness, etc.)"]
-  };
-  const ul2 = {
-    Fr:["L'éducation,","L'initiation sportive,", "La préformation,","La Formation,","L'organisation"
-    ],
-    Nl: ["Opleiding,","Sportinitiatie,", "Vooropleiding,","Training,","Organisatie"
-    ],
-    En: ["Education,"," Sports initiation,", "Pre-training,","Training,","Organization"
-    ]
-  };
-  const p10 = {
-Fr: ["LES OBJECTIFS A ATTEINDRE ","Création du Centre de formation","Aider le sportif à ATTEINDRE son NIVEAU MAXIMAL."],
-Nl: ["LES OBJECTIEF EEN ATTEINDRE","Oprichting van het Opleidingscentrum","Help de atleet zijn MAXIMUMNIVEAU TE BEREIKEN."],
-En: ["LESSON OBJECTIVE AN ATTEINDRE","Establishment of the Training Center","Help the athlete REACH their MAXIMUM LEVEL."]
-  };
-  const head4 = {
-    Fr: "LA FORMATION",
-    Nl: "OPLEIDING",
-    En: "TRAINING"
-  };
-  const p11 = {
- Fr: ["Elle permettra, faisant suite à une bonne préformation,d'acquérir tous les moyens nécessaires","pour être compétitifs et prétendre la réussite.","LE SUIVI DE CARRIERE ET TRANSFERT","Un plan de carrière bien élaboré et un bon suivi permettra de conseiller et d'accompagner le","jeune sportif à se procurer un nouveau challenge."],
- Nl: ["Het zal het mogelijk maken om, na een goede vooropleiding, alle noodzakelijke middelen te verwerven","om competitief te zijn en succes te claimen.","LOOPBAANBEWAKING EN OVERDRACHT","Een goed ontwikkeld loopbaanplan en goede monitoring maken het mogelijk om de","jeune sportif à se procurer un nouveau challenge."],
- En: ["It will allow, following good pre-training","to acquire all the necessary means","to be competitive and claim success.","LE SUIVI DE CARRIERE ET TRANSFERT","A well-developed career plan and good monitoring will make it possible to advise and support the","jeune sportif à se procurer un nouveau challenge."]
-  };
-  const head5 = {
-    Fr: "L'ORGANISATION",
-    Nl: "DE ORGANISATIE",
-    En: "THE ORGANIZATION"
-  };
-  const p12 = {
-   Fr: ["La B.F.A. se basera sur les textes  (statuts et règlement intérieur) afin de créer une bonne organisation qu'elle soit administrativ",
-    "financière, sportive ou encore éducative.",
-    "Pour le lancement de ce projet sachez que nous avons indépendament investi avec nos propres",
-    "moyens financiers notamment pour l'achat du matériel (ballon, cône, etc...) ainsi que pour la",
-    "location de la salle... en attente d'un éventuel sponsor ou d'une aide communale...",
-    "Belgium Football Academy vous garantit la progression..."
-   ],
-   Nl: ["De B.F.A. zal gebaseerd zijn op de teksten (statuten en huishoudelijk reglement) om een goede organisatie te creëren, zowel administratief als administratief",
-    "financieel, sportief of zelfs educatief.",
-    "Voor de lancering van dit project kunt u er rekening mee houden dat we onafhankelijk met onze eigen middelen hebben geïnvesteerd",
-    "financiële middelen, met name voor de aanschaf van uitrusting (bal, kegel, etc.) en voor de",
-    "verhuur van de kamer... wachten op een mogelijke sponsor of gemeentelijke hulp...",
-    "Belgium Football Academy garandeert je vooruitgang..."
-   ],
-
-   En: ["The B.F.A. will be based on the texts (statutes and internal regulations) in order to create a good organization, whether administrative",
-    "financial, sporting or even educational.",
-    "For the launch of this project, please know that we independently invested with our own",
-    "financial means, particularly for the purchase of equipment (ball, cone, etc.) as well as for the",
-    "rental of the room... waiting for a possible sponsor or municipal aid...",
-    "Belgium Football Academy guarantees you progress..."
-   ]
-  };
-
-
-
+  const text = content[lang] || content.En;
   return (
     <div className="home">
-      <div className="notice">
-      <div>
-      <h3 className="head1">{head[lang]}</h3>
-      <p className="para">{p1[lang]}</p>
-      <p className="para">{p2[lang]}</p>
-      <ul className="ulist">
-        <li className="listItem">{ul2[lang][0]}</li>
-        <li className="listItem">{ul2[lang][1]}</li>
-        <li className="listItem">{ul2[lang][2]}</li>
-        <li className="listItem">{ul2[lang][3]}</li>
-        <li className="listItem">{ul2[lang][4]}</li>
-      </ul>
-      </div>
-          <Notice />
-      </div>
-      <h3 className="head2" >{head2[lang]}</h3>
-      <p className="para">{p3[lang]}</p>
-      <h3 className="head2">{head3[lang]}</h3>
-      <p className="para">{p4[lang]}</p>
-      <p className="para">{p5[lang]}</p>
-      <p className="para">{p6[lang]}</p>
-      <p className="para">{p7[lang]}</p>
-     
-     
-      <ul className="ulist">
-        <li className="listItem">{ul1[lang][0]}</li>
-        <li className="listItem">{ul1[lang][1]}</li>
-        <li className="listItem">{ul1[lang][2]}</li>
-        <li className="listItem">{ul1[lang][3]}</li>
-        <li className="listItem">{ul1[lang][4]}</li>
-      </ul>
-      <p className="para">{p8[lang][0]}<br />{p8[lang][1]}</p>
-     
-      <p className="para">{p10[lang][0]}<br />{p10[lang][1]}<br />{p10[lang][2]}</p>
-      <h3  className="head2">{head4[lang]}</h3>
-      <p className="para">{p11[lang][0]}<br />{p11[lang][1]}<br />{p11[lang][2]}<br />{p11[lang][3]}<br />{p11[lang][4]}</p>
-      <h3  className="head2">{head5[lang]}</h3>
-      <p className="para">{p12[lang][0]}<br />{p12[lang][1]}<br />{p12[lang][2]}<br />{p12[lang][3]}<br />{p12[lang][4]}<br />{p12[lang][5]}</p>
-      <br></br><br></br>
+      <section className="home-intro">
+        <p className="section-kicker"><span />{text.kicker}</p>
+        <h2 className="home-title">{text.title}</h2>
+        <p className="home-lead">{text.intro}</p>
+        <Notice />
+      </section>
+      <section className="pillars-section">
+        <div className="section-heading"><p className="section-kicker">BFA · BRUSSELS</p><h2>{text.pillarsTitle}</h2></div>
+        <div className="pillar-grid">
+          {text.pillars.map(([number, title, description]) => (
+            <article className="pillar-card" key={number}><span className="pillar-number">{number}</span><h3>{title}</h3><p>{description}</p><span className="pillar-rule" /></article>
+          ))}
+        </div>
+      </section>
+      <section className="story-grid">
+        <article className="story-card coach-card"><p className="section-kicker">{text.coachLabel}</p><h2>{text.coachTitle}</h2><p>{text.coach}</p><div className="story-mark" aria-hidden="true">BFA<span> / </span>2018</div></article>
+        <article className="story-card ambition-card"><p className="section-kicker">{text.futureLabel}</p><h2>{text.futureTitle}</h2><p>{text.future}</p></article>
+      </section>
     </div>
   );
 }
+
 export default Home;
